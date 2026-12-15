@@ -40,7 +40,10 @@ To extract clauses from a single contract as JSON:
 
 ```bash
 python -m src.extractor data/contracts/05_supply__MEDIWOUNDLTD.txt
+python -m src.extractor data/contracts/05_supply__MEDIWOUNDLTD.txt --represent MediWound
 ```
+
+Risk ratings are always from one party's point of view. `--represent` names that party; without it, the first party named in the contract is used. The result is saved to `results/<contract name>.json` (change the folder with `--out-dir`), and its `represented_party` field records whose side was taken.
 
 ## Cost
 

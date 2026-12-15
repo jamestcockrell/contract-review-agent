@@ -6,13 +6,18 @@ Usage:
 
     # or from the command line:
     python -m src.extractor data/contracts/05_supply__MEDIWOUNDLTD.txt
+    python -m src.extractor data/contracts/05_supply__MEDIWOUNDLTD.txt --represent MediWound
+
+Risk is always rated from one party's point of view. Pass `represent` to name
+that party; by default it is the first party named in the contract.
+The command line saves results as JSON in results/.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
-import sys
 from pathlib import Path
 from typing import Literal, Optional
 
@@ -20,6 +25,9 @@ import anthropic
 from pydantic import BaseModel, Field
 
 from src import config
+
+# Where the command line saves extraction results.
+RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
 
 # The 10 clauses we extract, in output order.
 CLAUSES = [
@@ -56,8 +64,8 @@ class Clause(BaseModel):
     )
     risk: Literal["low", "medium", "high"]
     risk_reason: str = Field(
-        description="Why this risk rating, from the perspective of a party "
-        "signing the contract. Mention one-sidedness, unusual terms, or "
+        description="Why this risk rating, from the perspective of the "
+        "represented party only. Mention one-sidedness, unusual terms, or "
         "uncertainty caused by redactions."
     )
     redacted: bool = Field(
@@ -68,6 +76,10 @@ class Clause(BaseModel):
 
 class ContractExtraction(BaseModel):
     contract_type: str = Field(description="E.g. 'Supply Agreement', 'Franchise Agreement'.")
+    represented_party: str = Field(
+        description="The party whose perspective every risk rating takes, "
+        "by its name as it appears in the contract."
+    )
     parties: Optional[Clause]
     term: Optional[Clause]
     renewal: Optional[Clause]
@@ -82,8 +94,8 @@ class ContractExtraction(BaseModel):
 
 SYSTEM_PROMPT = """\
 You are an experienced commercial contracts attorney reviewing an agreement \
-for a client who is about to sign it. Extract the clauses requested and assess \
-their risk.
+on behalf of one party to it (the represented party, named in the request). \
+Extract the clauses requested and assess their risk to that party.
 
 Clauses to extract:
 - parties: who is bound by the agreement and their roles.
@@ -115,7 +127,20 @@ redacted") and let the uncertainty inform the risk rating.
    - high: strongly one-sided, uncapped exposure, very broad restrictions, or \
 key terms that cannot be assessed.
    Ground every risk_reason in the quoted language.
+5. Perspective. Rate every clause only from the represented party's point of \
+view. A term that is one-sided in the represented party's favor is low risk \
+for it, even if it is harsh on the other side; a term that is one-sided \
+against it is medium or high. Never switch perspective between clauses. Set \
+`represented_party` to that party's name as the contract gives it.
 """
+
+
+def _perspective_instruction(represent: str | None) -> str:
+    if represent:
+        return (f"You represent: {represent}. If no party matches that name, "
+                "represent the party it most plausibly refers to.")
+    return ("You represent the first party named in the contract's opening "
+            "paragraph or preamble.")
 
 
 class ExtractionError(RuntimeError):
@@ -136,8 +161,16 @@ def _quote_found(quote: str, contract_text: str) -> bool:
     return bool(pieces) and all(_normalize(p) in haystack for p in pieces)
 
 
-def extract_clauses(contract_text: str, client: anthropic.Anthropic | None = None) -> dict:
+def extract_clauses(
+    contract_text: str,
+    client: anthropic.Anthropic | None = None,
+    *,
+    represent: str | None = None,
+) -> dict:
     """Send a contract to Claude and return the extracted clauses as a dict.
+
+    Risk is rated from the perspective of `represent` (a party name), or of
+    the first party named in the contract when it is None.
 
     Each clause key maps to either None (clause not present) or:
         {quote, summary, risk, risk_reason, redacted, quote_verified}
@@ -157,6 +190,7 @@ def extract_clauses(contract_text: str, client: anthropic.Anthropic | None = Non
         messages=[{
             "role": "user",
             "content": f"<contract>\n{contract_text}\n</contract>\n\n"
+                       f"{_perspective_instruction(represent)}\n"
                        "Extract the clauses from this contract.",
         }],
         output_format=ContractExtraction,
@@ -186,6 +220,7 @@ def extract_clauses(contract_text: str, client: anthropic.Anthropic | None = Non
         if clause is not None:
             clause["quote_verified"] = _quote_found(clause["quote"], contract_text)
 
+    result["represent_requested"] = represent
     result["redaction_markers"] = len(REDACTION_PATTERN.findall(contract_text))
     result["model"] = message.model
     result["usage"] = {
@@ -195,18 +230,48 @@ def extract_clauses(contract_text: str, client: anthropic.Anthropic | None = Non
     return result
 
 
-def extract_from_file(path: str | Path, client: anthropic.Anthropic | None = None) -> dict:
+def extract_from_file(
+    path: str | Path,
+    client: anthropic.Anthropic | None = None,
+    *,
+    represent: str | None = None,
+) -> dict:
     """Read a .txt contract from disk and extract its clauses."""
     text = Path(path).read_text(encoding="utf-8", errors="replace")
-    result = extract_clauses(text, client=client)
+    result = extract_clauses(text, client=client, represent=represent)
     result["source_file"] = str(path)
     return result
 
 
-if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit("Usage: python -m src.extractor <contract.txt>")
+def save_result(result: dict, contract_path: str | Path, out_dir: Path = RESULTS_DIR) -> Path:
+    """Write a result to <out_dir>/<contract name>.json and return the path."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / f"{Path(contract_path).stem}.json"
+    out_path.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return out_path
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Extract key clauses from a contract.")
+    parser.add_argument("contract", help="Path to a .txt contract")
+    parser.add_argument("--represent", metavar="PARTY",
+                        help="Party whose perspective risk is rated from "
+                             "(default: the first party named in the contract)")
+    parser.add_argument("--out-dir", type=Path, default=RESULTS_DIR,
+                        help="Folder for the JSON result (default: results/)")
+    args = parser.parse_args()
+
     try:
-        print(json.dumps(extract_from_file(sys.argv[1]), indent=2))
+        result = extract_from_file(args.contract, represent=args.represent)
     except (ExtractionError, anthropic.APIError) as e:
-        sys.exit(f"Error: {e}")
+        raise SystemExit(f"Error: {e}")
+
+    out_path = save_result(result, args.contract, args.out_dir)
+    usage = result["usage"]
+    print(f"Represented party: {result['represented_party']}")
+    print(f"Tokens: {usage['input_tokens']} in / {usage['output_tokens']} out")
+    print(f"Saved to {out_path}")
+
+
+if __name__ == "__main__":
+    main()
