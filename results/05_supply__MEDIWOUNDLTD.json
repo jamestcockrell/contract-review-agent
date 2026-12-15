@@ -56,7 +56,7 @@
     "risk": "low",
     "risk_reason": "The restriction binds CBC and protects MediWound's competitive position. The only exposure to MediWound is the redacted minimum purchase commitment in Section 6.2, which is a separate term and not an exclusivity restriction on MediWound.",
     "redacted": false,
-    "quote_verified": false
+    "quote_verified": true
   },
   "assignment": {
     "quote": "Subject to Section 12.2, neither party shall assign its rights or obligations hereunder, in whole or in part, except with the prior written consent of the other party, except to a party acquiring all of the business of the assigning party to which this Agreement relates. ... MediWound may assign all of its rights and obligations under this Agreement or perform some or all of its obligations under this Agreement through its Affiliates and Sub-Contractors, provided that MediWound shall remain solely responsible for and be guarantor of the performance by its Affiliates and Sub-Contractors",

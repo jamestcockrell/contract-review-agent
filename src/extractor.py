@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from collections import Counter
 from pathlib import Path
 from typing import Literal, Optional
 
@@ -154,11 +155,36 @@ def _normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
+def _line_key(line: str) -> str:
+    """A line with any trailing page number removed, for spotting repeats."""
+    return re.sub(r"\s*(?:page\s*)?\d+\s*$", "", line.strip(), flags=re.IGNORECASE)
+
+
+def _strip_repeated_lines(text: str, min_repeats: int = 3, min_length: int = 20) -> str:
+    """Remove lines that repeat across pages, such as SEC filing headers and
+    footers ("*** Confidential treatment has been requested...", "Source: ...").
+
+    These often fall mid-sentence at page breaks, so a quote that runs across
+    a page legitimately skips them.
+    """
+    lines = text.splitlines()
+    counts = Counter(k for k in map(_line_key, lines) if len(k) >= min_length)
+    repeated = {k for k, n in counts.items() if n >= min_repeats}
+    return "\n".join(line for line in lines if _line_key(line) not in repeated)
+
+
 def _quote_found(quote: str, contract_text: str) -> bool:
-    """Check that every ' ... '-separated piece of a quote appears in the contract."""
-    haystack = _normalize(contract_text)
+    """Check that every ' ... '-separated piece of a quote appears in the contract.
+
+    A piece may match the text as written or the text with repeated page
+    headers and footers removed. Matching either keeps quotes that include a
+    repeated line (e.g. a signature block) verifiable.
+    """
+    haystacks = {_normalize(contract_text), _normalize(_strip_repeated_lines(contract_text))}
     pieces = [p for p in re.split(r"\s*(?:\.\.\.|…)\s*", quote) if p.strip()]
-    return bool(pieces) and all(_normalize(p) in haystack for p in pieces)
+    return bool(pieces) and all(
+        any(_normalize(p) in h for h in haystacks) for p in pieces
+    )
 
 
 def extract_clauses(
