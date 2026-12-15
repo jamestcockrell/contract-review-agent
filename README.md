@@ -36,6 +36,20 @@ ANTHROPIC_API_KEY=your-key-here
 streamlit run app.py
 ```
 
+To extract clauses from a single contract as JSON:
+
+```bash
+python -m src.extractor data/contracts/05_supply__MEDIWOUNDLTD.txt
+```
+
+## Cost
+
+Clause extraction uses **Claude Sonnet 5.5** (`claude-sonnet-5-5`), set in `src/config.py`, at $2 per million input tokens and $10 per million output tokens.
+
+A typical contract is about 5,000–20,000 input tokens, plus the model's reasoning and the JSON response as output. Expect roughly **$0.05–0.20 per contract**, or about $2–5 to process all 25 sample contracts. Each result includes a `usage` field with the actual token counts.
+
+For the most careful review, set `MODEL = "claude-opus-5-5"` ($4 / $20 per million tokens), which roughly doubles the cost.
+
 ## Data
 
 `data/contracts/` contains 25 sample contracts of varied types (license, supply, services, distribution, franchise, and more), taken from the **Contract Understanding Atticus Dataset (CUAD) v1**.
