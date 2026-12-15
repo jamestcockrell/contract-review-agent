@@ -1,0 +1,5 @@
+anthropic
+streamlit
+pandas
+pypdf
+python-dotenv
