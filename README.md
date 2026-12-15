@@ -35,3 +35,21 @@ ANTHROPIC_API_KEY=your-key-here
 ```bash
 streamlit run app.py
 ```
+
+## Data
+
+`data/contracts/` contains 25 sample contracts of varied types (license, supply, services, distribution, franchise, and more), taken from the **Contract Understanding Atticus Dataset (CUAD) v1**.
+
+The full dataset is not committed. To fetch it into `data/raw/` (git-ignored):
+
+```bash
+mkdir -p data/raw
+curl -L -o data/raw/CUAD_v1.zip https://zenodo.org/api/records/4595826/files/CUAD_v1.zip/content
+unzip data/raw/CUAD_v1.zip -d data/raw
+```
+
+## Acknowledgments
+
+Contract data comes from [CUAD v1](https://www.atticusprojectai.org/cuad) by [The Atticus Project](https://www.atticusprojectai.org/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The contracts are unmodified copies of the originals; only the filenames have been changed.
+
+> Dan Hendrycks, Collin Burns, Anya Chen, and Spencer Ball. "CUAD: An Expert-Annotated NLP Dataset for Legal Contract Review." *NeurIPS 2021 Datasets and Benchmarks Track*. [arXiv:2103.06268](https://arxiv.org/abs/2103.06268)
