@@ -1,4 +1,5 @@
-anthropic
+anthropic>=2.21
+pydantic>=2
 streamlit
 pandas
 pypdf

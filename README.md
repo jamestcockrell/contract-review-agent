@@ -1,15 +1,16 @@
 # Contract Review Agent
 
-An AI agent that reviews contracts using Claude. Upload a contract (PDF), and the agent extracts the text, analyzes key clauses, and flags potential risks through a Streamlit interface.
+An AI agent that reviews contracts using Claude. It extracts key clauses, rates their risk from one party's point of view, compares them with a firm playbook, and writes a one-page review memo.
+
+*Planned:* a Streamlit interface for uploading a contract (PDF). It isn't built yet; for now everything runs from the command line on `.txt` contracts.
 
 ## Tech stack
 
 - **Python 3.12**
-- **anthropic** – Claude API client
-- **streamlit** – web UI
-- **pandas** – tabular results
-- **pypdf** – PDF text extraction
+- **anthropic** – Claude API client (2.21 or later, for the tool runner)
+- **pydantic** – the extractor's output schema
 - **python-dotenv** – loads environment variables from `.env`
+- **streamlit**, **pandas**, **pypdf** – installed for the planned web UI and PDF upload; not used yet
 
 ## Setup
 
@@ -31,10 +32,6 @@ ANTHROPIC_API_KEY=your-key-here
 `.env` is git-ignored — never commit your key.
 
 ## Running
-
-```bash
-streamlit run app.py
-```
 
 To extract clauses from a single contract as JSON:
 
@@ -64,11 +61,19 @@ It prints the tools it called and a cost breakdown for each model call. A review
 
 ## Cost
 
-Clause extraction uses **Claude Sonnet 5.5** (`claude-sonnet-5-5`), set in `src/config.py`, at $2 per million input tokens and $10 per million output tokens.
+The extractor and the agent both use **Claude Sonnet 5.5** (`claude-sonnet-5-5`), set as `MODEL` in `src/config.py`, at $2 per million input tokens and $10 per million output tokens. Cached input, which the agent uses between turns, costs $0.10 per million to read.
 
-A typical contract is about 5,000–20,000 input tokens, plus the model's reasoning and the JSON response as output. Expect roughly **$0.05–0.20 per contract**, or about $2–5 to process all 25 sample contracts. Each result includes a `usage` field with the actual token counts.
+The sample contracts are about 7,500–27,000 input tokens each (estimated from file size), plus about 5,000–7,000 output tokens of reasoning and JSON. Measured on MediWound: extraction $0.09–0.10, and a full agent review $0.14. Expect roughly **$0.07–0.13 per extraction** and **$0.12–0.18 per full review**, or about $2–3 to extract all 25 sample contracts and $3–4.50 to review them all. Each extraction result includes a `usage` field, and the agent prints a cost breakdown.
 
-For the most careful review, set `MODEL = "claude-opus-5-5"` ($4 / $20 per million tokens), which roughly doubles the cost.
+For the most careful review, set `MODEL = "claude-opus-5-5"` ($4 / $20 per million tokens), which roughly doubles the cost. The agent's cost report reads prices from `PRICES` in `src/config.py`, which covers Sonnet 5.5, Sonnet 5 and Opus 5.5; add any other model you switch to.
+
+## Tests
+
+Offline tests cover the 25 contracts, the quote check, the extractor, the playbook and the agent's tools and loop. They use fake clients, so they make no API calls and cost nothing:
+
+```bash
+python -m unittest discover tests
+```
 
 ## Data
 
