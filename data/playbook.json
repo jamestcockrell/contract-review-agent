@@ -1,0 +1,161 @@
+{
+  "_about": "Firm playbook of preferred contract positions. Every position is written from the point of view of the party the firm represents ('we' / 'our client'). importance: critical = must be present and acceptable before signing; important = negotiate hard; standard = raise if cheap to fix.",
+  "version": "2026-12-15",
+  "clauses": {
+    "parties": {
+      "importance": "important",
+      "preferred_position": "Every party is named with its full legal name, entity type and jurisdiction, and each party's role (buyer, supplier, licensor...) is stated.",
+      "acceptable_fallback": "Legal names are clear even if roles must be inferred from the operative clauses.",
+      "red_flags": [
+        "A counterparty identified only by a trade name or with an inconsistent name or jurisdiction",
+        "Affiliates bound or benefited without being named",
+        "A guarantor or parent company expected but not a party"
+      ],
+      "negotiation_tip": "Fix naming inconsistencies in the execution copy; add a parent guarantee if the counterparty is a thinly capitalized subsidiary."
+    },
+    "term": {
+      "importance": "important",
+      "preferred_position": "A fixed initial term of 2-5 years with a clear start date, long enough to recover our investment.",
+      "acceptable_fallback": "An evergreen term, provided we can terminate for convenience on no more than 6 months' notice.",
+      "red_flags": [
+        "No clear effective date, or an effective date that depends on a condition only the other party controls",
+        "A long fixed term with no exit for convenience on our side"
+      ],
+      "negotiation_tip": "Tie the term to the commercial horizon (e.g. product approval or launch) and pair it with an exit right."
+    },
+    "renewal": {
+      "importance": "standard",
+      "preferred_position": "Renewal at our option, or automatic renewal for 1-year periods unless either party gives 90 days' notice.",
+      "acceptable_fallback": "Silent on renewal, if the term is evergreen or we hold a termination-for-convenience right.",
+      "red_flags": [
+        "Automatic renewal that only the other party can stop",
+        "Renewal tied to price increases or new minimum commitments"
+      ],
+      "negotiation_tip": "Ask for a renewal option at our election on the same terms."
+    },
+    "termination": {
+      "importance": "critical",
+      "preferred_position": "We may terminate for convenience on 3-6 months' notice; either party may terminate for material breach after a 30-day cure period, and for insolvency immediately. The other party's convenience exit, if any, requires at least 12 months' notice.",
+      "acceptable_fallback": "Mutual termination for breach with a cure period of up to 60 days, and a transition-assistance obligation on any exit by the other party.",
+      "red_flags": [
+        "The other party can terminate for convenience on short notice while we cannot",
+        "Cure periods longer than 60 days",
+        "No insolvency or change-of-control termination right",
+        "Termination fees or penalties payable by us",
+        "No transition or wind-down obligations when the other party exits"
+      ],
+      "negotiation_tip": "Trade a longer notice period for us against a transition-assistance and last-time-buy obligation on the other side."
+    },
+    "liability_cap": {
+      "importance": "critical",
+      "preferred_position": "Mutual cap on direct damages at no less than 12 months' fees, with carve-outs (uncapped) for confidentiality breach, indemnified third-party claims, IP infringement, gross negligence and wilful misconduct. Exclusion of consequential damages is mutual and does not cover the other party's supply failure or recall costs.",
+      "acceptable_fallback": "Mutual consequential-damages exclusion with the standard carve-outs and no overall cap, if our own exposure is limited by the deal structure.",
+      "red_flags": [
+        "A cap that protects only the other party",
+        "A cap below 12 months' fees",
+        "Carve-outs missing for indemnities, IP or confidentiality",
+        "A consequential-damages waiver that would bar our recovery of the losses we are most likely to suffer (e.g. lost profits from a supply failure)"
+      ],
+      "negotiation_tip": "Seek an express carve-out from the consequential-damages waiver for the other party's failure to perform its core obligation."
+    },
+    "indemnification": {
+      "importance": "critical",
+      "preferred_position": "The other party defends, indemnifies and holds us harmless against third-party claims arising from its products or services, its breach, its negligence, and IP infringement. Our indemnity is limited to our own breach and negligence. Indemnities are mutual in structure and backed by insurance.",
+      "acceptable_fallback": "Mutual indemnities, each party covering claims from its own acts, products and breaches.",
+      "red_flags": [
+        "We assume 'all liabilities' for a product or activity without a reciprocal indemnity",
+        "The other party's obligation is only to 'defend' with no duty to pay damages or settlements",
+        "No indemnity for product defects or regulatory non-compliance caused by the other party",
+        "No indemnification procedure (notice, control of defence, settlement consent)"
+      ],
+      "negotiation_tip": "Ask for a reciprocal product-liability indemnity for defects attributable to the other party, plus a standard claims procedure."
+    },
+    "governing_law": {
+      "importance": "important",
+      "preferred_position": "Our home jurisdiction's law, or New York or English law, with a single, consistent dispute forum (courts or arbitration, not both).",
+      "acceptable_fallback": "Neutral law and seat of arbitration (e.g. New York, London, Singapore) under major institutional rules.",
+      "red_flags": [
+        "The other party's home courts as the exclusive forum",
+        "Inconsistent clauses (e.g. mandatory arbitration and exclusive court jurisdiction)",
+        "No right to seek urgent injunctive relief in court"
+      ],
+      "negotiation_tip": "Harmonize the forum clauses and add a carve-out for injunctive relief."
+    },
+    "non_compete": {
+      "importance": "important",
+      "preferred_position": "Restrictions bind only the other party, are limited to a defined field and territory, and run for the term plus no more than 2 years. Any restriction on us is narrow, time-limited and compensated.",
+      "acceptable_fallback": "Mutual restrictions of equal scope and duration, limited to a defined field.",
+      "red_flags": [
+        "Restrictions on us with no time limit or that survive termination indefinitely",
+        "Vague scope such as 'directly or indirectly competes'",
+        "Exclusivity we grant without a minimum commitment in return",
+        "Restrictions that may be unenforceable, weakening the protection we rely on"
+      ],
+      "negotiation_tip": "If the restriction protects us, tighten it to a defined field so it is enforceable; if it binds us, add a time limit and a minimum-purchase trigger."
+    },
+    "assignment": {
+      "importance": "important",
+      "preferred_position": "We may assign to affiliates and to a successor in a merger or sale without consent; the other party may not assign (including by change of control) without our prior written consent.",
+      "acceptable_fallback": "Mutual consent requirement, with a mutual exception for a sale of the whole business.",
+      "red_flags": [
+        "The other party can assign freely, or to a competitor of ours",
+        "No change-of-control trigger on the other party",
+        "We need consent even for internal reorganizations"
+      ],
+      "negotiation_tip": "Add a right to terminate if the other party undergoes a change of control to one of our competitors."
+    },
+    "confidentiality": {
+      "importance": "important",
+      "preferred_position": "Mutual obligations covering all non-public information, lasting at least 5 years after termination (indefinitely for trade secrets), with standard exclusions and return-or-destroy on exit.",
+      "acceptable_fallback": "Mutual obligations for 3+ years after termination with standard exclusions.",
+      "red_flags": [
+        "One-way obligations that protect only the other party",
+        "Obligations ending at termination",
+        "Broad disclosure rights for the other party (e.g. to unnamed third parties)"
+      ],
+      "negotiation_tip": "Add a return-or-destroy clause and survival for trade secrets if missing."
+    }
+  },
+  "standard_protections": [
+    {
+      "name": "Force majeure",
+      "keywords": ["force majeure", "act of god", "acts of god"],
+      "why_it_matters": "Defines what happens when performance is prevented by events outside either party's control, and when the other party can terminate after a long outage."
+    },
+    {
+      "name": "Warranties",
+      "keywords": ["warrant", "represents and warrants"],
+      "why_it_matters": "Gives us a contractual remedy if goods or services do not meet specifications or the law."
+    },
+    {
+      "name": "Insurance",
+      "keywords": ["insurance", "insured"],
+      "why_it_matters": "Ensures the other party can actually pay for the liabilities and indemnities it accepts."
+    },
+    {
+      "name": "Audit and inspection rights",
+      "keywords": ["audit", "inspect"],
+      "why_it_matters": "Lets us verify quality, compliance and invoicing."
+    },
+    {
+      "name": "Notices",
+      "keywords": ["notices", "notice shall be"],
+      "why_it_matters": "Sets how termination, breach and other formal notices must be given so they are valid."
+    },
+    {
+      "name": "Entire agreement",
+      "keywords": ["entire agreement", "entire understanding"],
+      "why_it_matters": "Prevents side promises or earlier drafts from being argued into the contract."
+    },
+    {
+      "name": "Survival",
+      "keywords": ["survive", "survival"],
+      "why_it_matters": "Keeps key obligations (confidentiality, indemnities, payment) alive after the contract ends."
+    },
+    {
+      "name": "Business continuity / supply security",
+      "keywords": ["second source", "alternative source", "safety stock", "business continuity", "disaster recovery", "last time buy"],
+      "why_it_matters": "Protects us against an interruption of supply or service from a single source."
+    }
+  ]
+}
