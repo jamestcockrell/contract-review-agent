@@ -2,84 +2,84 @@
   "contract_type": "Supply Agreement",
   "represented_party": "MediWound Ltd.",
   "parties": {
-    "quote": "This Supply Agreement (\"Agreement\") was made and entered into as of the 11 day of January, 2001 by and between MediWound Ltd., a corporation organized and existing under the laws of Israel (hereinafter referred to as \"MediWound\") and Challenge Bioproducts Corporation Ltd., a corporation organized and existing under the laws of the Republic of China (hereinafter referred to as \"CBC\")",
-    "summary": "The agreement is between MediWound Ltd. (an Israeli company, the buyer) and Challenge Bioproducts Corporation Ltd. (CBC, a Taiwan-based manufacturer and the supplier of Bromelain SP). It was signed in January 2001 and amended on February 28, 2010.",
+    "quote": "by and between MediWound Ltd., a corporation organized and existing under the laws of Israel (hereinafter referred to as \"MediWound\") and Challenge Bioproducts Corporation Ltd., a corporation organized and existing under the laws of the Republic of China (hereinafter referred to as \"CBC\")",
+    "summary": "The agreement is between MediWound Ltd., an Israeli company that buys the material, and Challenge Bioproducts Corporation Ltd. (CBC), a Taiwan-based manufacturer that supplies Bromelain SP.",
     "risk": "low",
-    "risk_reason": "The parties and their roles are clearly identified. The quoted language raises no risk for MediWound.",
+    "risk_reason": "The parties and their roles are clearly identified. MediWound is the buyer and CBC is the manufacturer, which is a standard setup.",
     "redacted": false,
     "quote_verified": true
   },
   "term": {
     "quote": "This Agreement shall come into force on the Effective Date and the amendments herein shall be in effect as of the Amendment Effective Date. This Agreement as amended shall continue in force until terminated in accordance with the provisions of Section 10.",
-    "summary": "The agreement starts on the Effective Date (when MediWound confirms the conditions precedent are met), and the amendments apply from February 28, 2010. It has no fixed end date and runs until terminated under Section 10.",
+    "summary": "The agreement starts on the Effective Date and the amendments apply from February 28, 2010. It has no fixed end date and continues until someone terminates it under Section 10.",
     "risk": "low",
-    "risk_reason": "The open-ended term gives MediWound supply continuity. MediWound can exit on 6 months' notice, while CBC needs at least 24 months' notice, so the term favors MediWound.",
+    "risk_reason": "The open-ended term gives MediWound supply continuity, and MediWound can exit on 6 months' notice. CBC needs 24 months' notice, so the term favors MediWound.",
     "redacted": false,
     "quote_verified": true
   },
   "renewal": null,
   "termination": {
-    "quote": "MediWound may terminate this Agreement at any time, by 6 (six) months prior notice in writing. ... CBC may terminate this Agreement by no less than 24 (twenty four) months notice given in writing by CBC to MediWound, or such greater period as may be reasonable for MediWound to establish an alternative source of manufacture of Bromelain SP and/or to acquire sufficient inventory of Bromelain SP for a 24 (twenty four) months period.",
-    "summary": "MediWound can terminate at any time on 6 months' written notice. CBC must give at least 24 months' notice, or longer if MediWound needs more time to find another source or build inventory. Either party may also terminate for a breach left uncured for 90 days after notice.",
+    "quote": "MediWound may terminate this Agreement at any time, by 6 (six) months prior notice in writing. ... CBC may terminate this Agreement by no less than 24 (twenty four) months notice given in writing by CBC to MediWound, or such greater period as may be reasonable for MediWound to establish an alternative source of manufacture of Bromelain SP and/or to acquire sufficient inventory of Bromelain SP for a 24 (twenty four) months period. ... if the breach complained of shall not be corrected by the breaching party within 90 (ninety) days of the other party's notice, either party hereto may, at its option:",
+    "summary": "MediWound can terminate for any reason on 6 months' notice. CBC can terminate only on at least 24 months' notice, or longer if MediWound needs more time to find another source. Either party can terminate for an uncured breach after a 90-day cure period and 90 days' written notice.",
     "risk": "low",
-    "risk_reason": "The termination rights are asymmetric in MediWound's favor. MediWound has a short, no-cause exit, and CBC faces a long notice period that protects MediWound's supply security. No termination penalty is stated.",
+    "risk_reason": "The termination rights are asymmetric in MediWound's favor. It has a short no-fault exit, while CBC must give a long notice period that protects MediWound's supply. The breach provisions are mutual and standard.",
     "redacted": false,
     "quote_verified": true
   },
   "liability_cap": {
     "quote": "EXCEPT FOR BREACH OF CONFIDENTIALITY OBLIGATION HEREUNDER, AND TO THE EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL EITHER PARTY BE LIABLE FOR SPECIAL, PUNITIVE, INDIRECT, INCIDENTAL OR CONSEQUENTIAL DAMAGES, INCLUDING WITHOUT LIMITATION LOSS OF USE, DATA OR LOST PROFITS, EVEN IF IT HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES, WHETHER UNDER THIS AGREEMENT, IN TORT OR OTHERWISE.",
-    "summary": "Neither party is liable to the other for indirect, consequential or punitive damages, including lost profits. The only exception is breach of confidentiality. There is no overall monetary cap on direct damages.",
+    "summary": "Neither party is liable for indirect, consequential or punitive damages, including lost profits, except for breach of confidentiality. There is no overall dollar cap on direct damages.",
     "risk": "medium",
-    "risk_reason": "The exclusion is mutual, but it hurts MediWound as the buyer. If CBC fails to supply or delivers defective material, MediWound's main losses would be lost profits and downstream costs, which are excluded. Only confidentiality breaches are carved out. The absence of a cap on direct damages is neutral.",
+    "risk_reason": "The exclusion is mutual, but it would bar MediWound from recovering lost profits or downstream losses if CBC failed to supply or supplied defective material. Those are MediWound's likeliest losses as the buyer. The absence of a cap on direct damages and the confidentiality carve-out cut both ways.",
     "redacted": false,
     "quote_verified": true
   },
   "indemnification": {
     "quote": "CBC shall defend and assume responsibility for any suit, claim or other action by a third party alleging that MediWound's use of Bromelain SP infringes any patents or other rights of such third party. ... MediWound shall assume all liabilities arising from the development, commercialization, use, offer for sale, sale or supply by, through or on behalf of MediWound or its Affiliates, of the Product (and related materials).",
-    "summary": "CBC defends MediWound against third-party claims that using Bromelain SP infringes patents or other rights. MediWound takes on all liabilities arising from developing, selling and supplying the Product. Separately, a recall caused by CBC or Bromelain SP is at CBC's expense, and CBC must carry product liability insurance.",
+    "summary": "CBC must defend MediWound against third-party claims that MediWound's use of Bromelain SP infringes IP. MediWound takes on all liabilities from developing, selling and supplying the final Product. CBC also bears recall costs when it is at fault (Section 5.8.3).",
     "risk": "medium",
-    "risk_reason": "CBC's IP indemnity helps MediWound. However, MediWound's assumption of \"all liabilities\" for the Product has no express carve-out for harm caused by CBC's defective or non-compliant Bromelain SP. There is also no general CBC indemnity for manufacturing defects, only the recall-cost clause and insurance covenant.",
+    "risk_reason": "MediWound's assumption of all Product liabilities is broad and has no carve-out for defects caused by CBC's manufacturing. CBC's indemnity covers only IP infringement. The insurance and recall provisions partly offset this, but there is no general indemnity for CBC's breach or negligence.",
     "redacted": false,
     "quote_verified": true
   },
   "governing_law": {
-    "quote": "This Agreement is made under and subject to the provision of the substantive laws of the State of New York, without giving effect to its conflict of law rules. ... Any disputes relating to this Agreement of whatever nature that cannot be resolved by negotiation between the parties shall be referred for final resolution to arbitration in New York City by 3 (three) Arbitrators under the Rules of the American Arbitration Association.",
-    "summary": "New York law governs. Disputes not resolved by negotiation go to binding arbitration in New York City before three arbitrators under American Arbitration Association rules, conducted in English. The parties also submit to the exclusive jurisdiction of New York courts.",
-    "risk": "low",
-    "risk_reason": "New York law and AAA arbitration are a neutral, well-established forum that favors neither party. The parallel court-jurisdiction clause slightly overlaps with the arbitration clause, but that is a minor drafting point.",
+    "quote": "This Agreement is made under and subject to the provision of the substantive laws of the State of New York, without giving effect to its conflict of law rules. ... shall be referred for final resolution to arbitration in New York City by 3 (three) Arbitrators under the Rules of the American Arbitration Association. ... The parties submit to the exclusive jurisdiction of the courts of the State of New York.",
+    "summary": "New York law governs. Disputes go to binding AAA arbitration in New York City before three arbitrators, in English. The parties also submit to the exclusive jurisdiction of New York courts.",
+    "risk": "medium",
+    "risk_reason": "New York law and venue are neutral, since neither party is based there. However, binding arbitration sits alongside an exclusive court-jurisdiction clause, which creates ambiguity about the forum. Three-arbitrator proceedings in New York can also be costly.",
     "redacted": false,
     "quote_verified": true
   },
   "non_compete": {
     "quote": "MediWound's rights as per Section 3.1 will be exclusive in the sense that CBC shall not nor shall permit any Affiliate or third party to manufacture, use, supply ... or sell Bromelain SP for utilization as an ingredient of any product which directly or indirectly competes with the Product.",
-    "summary": "CBC may not make or supply Bromelain SP, itself or through affiliates or third parties, for any product that competes with the Product. This gives MediWound exclusivity, and the restriction binds CBC rather than MediWound.",
+    "summary": "CBC may not make, supply or sell Bromelain SP, itself or through affiliates or third parties, for any product that competes with MediWound's Product. MediWound is not barred from using other suppliers by this clause.",
     "risk": "low",
-    "risk_reason": "The restriction binds only CBC and benefits MediWound by protecting its market position. It survives termination, and no comparable restriction on MediWound appears in the quoted language.",
+    "risk_reason": "The restriction binds only CBC and protects MediWound's exclusivity. MediWound has no matching exclusivity or non-compete obligation, though it must order a redacted minimum percentage of its forecast.",
     "redacted": false,
     "quote_verified": true
   },
   "assignment": {
     "quote": "Subject to Section 12.2, neither party shall assign its rights or obligations hereunder, in whole or in part, except with the prior written consent of the other party, except to a party acquiring all of the business of the assigning party to which this Agreement relates. ... MediWound may assign all of its rights and obligations under this Agreement or perform some or all of its obligations under this Agreement through its Affiliates and Sub-Contractors",
-    "summary": "Assignment needs the other party's written consent, except to a buyer of all the relevant business. MediWound may also assign freely or perform through Affiliates and Sub-Contractors, though it stays responsible for their performance. There is no change-of-control clause.",
+    "summary": "Assignment generally requires the other party's consent, except to a buyer of all the relevant business. MediWound may freely assign to or use affiliates and sub-contractors, but it stays responsible for their performance.",
     "risk": "low",
-    "risk_reason": "MediWound has broader assignment flexibility than CBC and can assign in a sale of the business without consent. Its continuing responsibility for Affiliates and Sub-Contractors is a modest, normal burden.",
+    "risk_reason": "MediWound has broader assignment flexibility than CBC, including to affiliates and sub-contractors. The clause also allows transfer on a sale of the business. The only burden is that MediWound remains guarantor of its assignees' performance.",
     "redacted": false,
     "quote_verified": true
   },
   "confidentiality": {
     "quote": "CBC and MediWound undertake to each other to keep, and shall procure that their respective Affiliates, employees, directors, officers, consultants and contractors (including those of any Affiliate) shall keep, confidential all information received from each other during or in anticipation of this Agreement however obtained and in whatever form (the \"Confidential Information\"). ... The confidentiality and non-use obligations contained in this Agreement shall continue for the duration of this Agreement and for a period of 5 (five) years after termination or expiry of this Agreement, provided however that any Confidential Information with respect to the Product, including without limiting, such information with respect to intellectual property rights in connection with and/or related to the Products shall remain confidential in perpetuity.",
-    "summary": "Both parties must keep each other's information confidential and bind their affiliates and personnel. The obligations last for the term plus 5 years, but Product-related information stays confidential forever. Product information and IP provided by MediWound belong solely to MediWound, and MediWound may disclose Technical Information to regulators.",
+    "summary": "Both parties must keep each other's information confidential and use it only for this agreement. The obligation lasts for the term plus 5 years, and Product-related information stays confidential forever. Information provided by MediWound about the Product is owned by MediWound, and MediWound may disclose Technical Information to regulators.",
     "risk": "low",
-    "risk_reason": "The obligations are mutual and the term is standard. Product information is protected in perpetuity and MediWound owns it. MediWound also keeps the right to disclose to regulators, with only a reasonable-efforts notice duty.",
+    "risk_reason": "The obligations are mutual and use standard exclusions. MediWound's Product information is protected in perpetuity and owned by MediWound, and it has a regulatory disclosure carve-out. This is favorable to MediWound.",
     "redacted": false,
     "quote_verified": true
   },
   "represent_requested": "MediWound",
-  "redaction_markers": 65,
+  "redaction_markers": 42,
   "model": "claude-sonnet-5-5",
   "usage": {
     "input_tokens": 18743,
-    "output_tokens": 5064
+    "output_tokens": 5595
   },
   "source_file": "data/contracts/05_supply__MEDIWOUNDLTD.txt"
 }

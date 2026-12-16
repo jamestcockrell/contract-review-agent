@@ -247,7 +247,11 @@ def extract_clauses(
             clause["quote_verified"] = _quote_found(clause["quote"], contract_text)
 
     result["represent_requested"] = represent
-    result["redaction_markers"] = len(REDACTION_PATTERN.findall(contract_text))
+    # Count redactions in the body only: SEC filings often repeat a notice such
+    # as "Omissions are designated as [***]" in every page header.
+    result["redaction_markers"] = len(
+        REDACTION_PATTERN.findall(_strip_repeated_lines(contract_text))
+    )
     result["model"] = message.model
     result["usage"] = {
         "input_tokens": message.usage.input_tokens,
